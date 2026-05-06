@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EventPro — Premium Event Management & Planning Services. Weddings, Corporate Events, Concerts, Birthdays and more." />
+  <title>EventPro — Premium Event Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+<!-- ═══ NAVBAR ════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">✦ Event<span>Pro</span></a>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#booking">Book Event</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+      <a href="#admin-section" id="adminNavLink" style="display:none;color:var(--gold)">⚙ Admin</a>
+    </div>
+
+    <div class="nav-actions">
+      <!-- Logged Out -->
+      <div id="loggedOutActions" style="display:flex;gap:12px;align-items:center">
+        <button class="btn btn-ghost" id="loginBtn">Log In</button>
+        <a href="#booking" class="btn btn-gold">Book Event</a>
+      </div>
+      <!-- Logged In -->
+      <div id="loggedInActions" style="display:none;gap:12px;align-items:center">
+        <span style="font-size:0.85rem;color:var(--muted)">Hi, <strong id="userName" style="color:var(--gold)"></strong></span>
+        <button class="btn btn-ghost" id="logoutBtn">Log Out</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#booking">Book Event</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#contact">Contact</a>
+  <button class="btn btn-ghost" id="loginBtnMobile">Log In</button>
+  <a href="#booking" class="btn btn-gold">Book Now</a>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════ -->
+<div id="hero">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">✦ Premium Event Management</div>
+        <h1 class="hero-title">
+          We Create<br/>
+          <span class="gold">Unforgettable</span><br/>
+          <span class="outline">Moments</span>
+        </h1>
+        <p class="hero-desc">From intimate gatherings to grand celebrations — EventPro brings your vision to life with flawless execution, creative design, and meticulous attention to detail.</p>
+        <div class="hero-cta">
+          <a href="#booking" class="btn btn-gold" style="font-size:1rem;padding:14px 32px">Book Your Event ✦</a>
+          <a href="#services" class="btn btn-ghost" style="font-size:1rem;padding:14px 32px">Explore Services</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num"><span data-count="850" data-suffix="+">0</span></div>
+            <div class="hero-stat-label">Events Delivered</div>
+          </div>
+          <div>
+            <div class="hero-stat-num"><span data-count="12">0</span></div>
+            <div class="hero-stat-label">Years Experience</div>
+          </div>
+          <div>
+            <div class="hero-stat-num"><span data-count="98" data-suffix="%">0</span></div>
+            <div class="hero-stat-label">Client Satisfaction</div>
+          </div>
+          <div>
+            <div class="hero-stat-num"><span data-count="40">0</span></div>
+            <div class="hero-stat-label">Award Wins</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating event cards -->
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="event-card-float ecf-1">
+          <div class="ecf-inner">
+            <div>
+              <div class="ecf-tag">✦ Next Event</div>
+              <div class="ecf-title">Royal Wedding Gala</div>
+              <div class="ecf-meta"><div class="ecf-dot"></div>March 15, 2026 · Grand Ballroom</div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <div style="flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--violet-light))"></div>
+              <div style="width:30%;height:6px;border-radius:3px;background:var(--border2)"></div>
+            </div>
+          </div>
+        </div>
+        <div class="event-card-float ecf-2">
+          <div class="ecf-inner">
+            <div class="ecf-emoji">🎂</div>
+            <div class="ecf-small-title">Birthday Party</div>
+            <div class="ecf-small-sub">75 guests · April 8</div>
+          </div>
+        </div>
+        <div class="event-card-float ecf-3">
+          <div class="ecf-inner">
+            <div class="ecf-gold-tag">850+</div>
+            <div class="ecf-small-sub" style="color:var(--gold)">Events delivered</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span class="scroll-label">Scroll</span>
+      <div class="scroll-bar"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ ABOUT ════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-wrap">
+          <img src="./image/download (4).jfif" width="600px" height="700px"/>
+         
+        </div>
+        <div class="about-badge">
+          <div class="about-badge-num">12+</div>
+          <div class="about-badge-text">Years of Excellence</div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s">
+        <div class="section-label">About EventPro</div>
+        <h2 class="section-title">Where Every Detail Tells Your <span class="gold">Story</span></h2>
+        <p style="color:var(--white-dim);line-height:1.8;margin-bottom:20px">Founded in 2012, EventPro has grown from a boutique wedding planner to the region's most trusted full-service event management company. We've orchestrated everything from intimate 20-person dinners to stadium concerts for 50,000+.</p>
+        <p style="color:var(--white-dim);line-height:1.8;margin-bottom:32px">Our dedicated team of 60+ event specialists, designers, and coordinators bring creativity, precision, and genuine passion to every single project we take on.</p>
+        <div class="about-features">
+          <div class="about-feat">
+            <div class="about-feat-icon">🏆</div>
+            <div><div class="about-feat-title">Award Winning</div><div class="about-feat-text">40+ regional & national event planning awards</div></div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">🎨</div>
+            <div><div class="about-feat-title">Custom Design</div><div class="about-feat-text">Every event is uniquely designed for you</div></div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">🤝</div>
+            <div><div class="about-feat-title">Dedicated Team</div><div class="about-feat-text">Personal coordinator assigned to your event</div></div>
+          </div>
+          <div class="about-feat">
+            <div class="about-feat-icon">📍</div>
+            <div><div class="about-feat-title">100+ Venues</div><div class="about-feat-text">Exclusive partnerships with top venues</div></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:32px;flex-wrap:wrap">
+          <a href="#booking" class="btn btn-gold">Book a Consultation</a>
+          <a href="#services" class="btn btn-outline">Our Services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ══════════════════════════════════════════ -->
+<section id="services">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our <span class="gold">Signature</span> Services</h2>
+      <p class="section-sub" style="margin:0 auto 0">From the grandest weddings to the most lively corporate galas — we handle every event type with the same devotion to perfection.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-thumb">
+          <div class="service-thumb-bg" style="background:linear-gradient(135deg,#c9a84c,#e4c87a)"></div>
+          <img src="./image/download (1).jfif" width="365px"/>
+        </div>
+        <div class="service-body">
+          <div class="service-title">Weddings & Receptions</div>
+          <div class="service-desc">From intimate ceremonies to lavish ballroom receptions, we design the wedding you've always dreamed of — every detail perfected, every moment cherished.</div>
+          <div class="service-features">
+            <span class="service-tag">Venue Sourcing</span>
+            <span class="service-tag">Catering</span>
+            <span class="service-tag">Floral Design</span>
+            <span class="service-tag">Photography</span>
+            <span class="service-tag">Entertainment</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.08s">
+        <div class="service-thumb">
+          <div class="service-thumb-bg" style="background:linear-gradient(135deg,#6c3fc5,#8b5cf6)"></div>
+          <img src="./image/images.png" width="365px"/>
+        </div>
+        <div class="service-body">
+          <div class="service-title">Birthday Celebrations</div>
+          <div class="service-desc">Create birthday memories that last forever. Whether it's a sweet sixteen, milestone 50th, or surprise party — we craft personalized celebrations full of joy.</div>
+          <div class="service-features">
+            <span class="service-tag">Custom Themes</span>
+            <span class="service-tag">Cake Design</span>
+            <span class="service-tag">Decoration</span>
+            <span class="service-tag">Entertainment</span>
+            <span class="service-tag">Photo Booth</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.16s">
+        <div class="service-thumb">
+          <div class="service-thumb-bg" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)"></div>
+          <img src="./image/download (5).jfif" width="365px"/>
+        </div>
+        <div class="service-body">
+          <div class="service-title">Corporate Events</div>
+          <div class="service-desc">Conferences, product launches, team retreats, and award ceremonies. We deliver professional corporate events that impress clients and energize teams.</div>
+          <div class="service-features">
+            <span class="service-tag">AV Setup</span>
+            <span class="service-tag">Stage Design</span>
+            <span class="service-tag">Catering</span>
+            <span class="service-tag">Branding</span>
+            <span class="service-tag">Live Stream</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.24s">
+        <div class="service-thumb">
+          <div class="service-thumb-bg" style="background:linear-gradient(135deg,#ec4899,#f43f5e)"></div>
+          <img src="./image/download (2).jfif" width="365px"/>
+        </div>
+        <div class="service-body">
+          <div class="service-title">Concerts & Live Shows</div>
+          <div class="service-desc">Stage production, sound engineering, lighting design, and artist management. We make every performance an electrifying, unforgettable experience.</div>
+          <div class="service-features">
+            <span class="service-tag">Stage Design</span>
+            <span class="service-tag">Sound Systems</span>
+            <span class="service-tag">Lighting</span>
+            <span class="service-tag">Security</span>
+            <span class="service-tag">Ticketing</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.32s">
+        <div class="service-thumb">
+          <div class="service-thumb-bg" style="background:linear-gradient(135deg,#10b981,#34d399)"></div>
+          <img src="./image/download (3).jfif" width="365px"/>
+        </div>
+        <div class="service-body">
+          <div class="service-title">Event Decoration</div>
+          <div class="service-desc">Transform any space into a breathtaking visual masterpiece. Our designers craft immersive environments with custom florals, lighting, and creative installations.</div>
+          <div class="service-features">
+            <span class="service-tag">Floral Design</span>
+            <span class="service-tag">Lighting Art</span>
+            <span class="service-tag">Backdrops</span>
+            <span class="service-tag">Table Settings</span>
+            <span class="service-tag">Balloon Art</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.4s">
+        <div class="service-thumb">
+          <div class="service-thumb-bg" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)"></div>
+          <img src="./image/download.jfif" width="365px"/>
+        </div>
+        <div class="service-body">
+          <div class="service-title">Graduations & Galas</div>
+          <div class="service-desc">Mark life's greatest milestones in style. Elegant graduation parties, gala dinners, and award ceremonies crafted to honor every achievement.</div>
+          <div class="service-features">
+            <span class="service-tag">Venue Design</span>
+            <span class="service-tag">Catering</span>
+            <span class="service-tag">Slideshow</span>
+            <span class="service-tag">Awards</span>
+            <span class="service-tag">Photography</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ══════════════════════════════════════════ -->
+<section id="gallery">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Moments We've <span class="gold">Created</span></h2>
+      <p class="section-sub">A glimpse into the world of extraordinary events we've brought to life. Click any image to explore.</p>
+    </div>
+    <div class="gallery-filter reveal">
+      <button class="filter-btn active" data-filter="all">All Events</button>
+      <button class="filter-btn" data-filter="wedding">Weddings</button>
+      <button class="filter-btn" data-filter="corporate">Corporate</button>
+      <button class="filter-btn" data-filter="birthday">Birthdays</button>
+      <button class="filter-btn" data-filter="concert">Concerts</button>
+      <button class="filter-btn" data-filter="decoration">Decor</button>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item wide" data-cat="wedding" style="background:linear-gradient(135deg,#1a0a2e,#2d1a4e)">
+        <span class="gallery-emoji"><img src="./image/download (1).jfif" width="650px" height="350"/></span>
+        <div class="gallery-item-overlay"><div><div class="gallery-item-label">Royal Wedding Gala</div><div class="gallery-item-sub">Wedding · 250 Guests</div></div></div>
+      </div>
+      <div class="gallery-item" data-cat="corporate" style="background:linear-gradient(135deg,#050d1a,#0c1f3d)">
+        <span class="gallery-emoji"><img src="./image/download (5).jfif" width="365px"/></span>
+        <div class="gallery-item-overlay"><div><div class="gallery-item-label">TechSummit 2025</div><div class="gallery-item-sub">Corporate · 500 Guests</div></div></div>
+      </div>
+      <div class="gallery-item" data-cat="birthday" style="background:linear-gradient(135deg,#2e0a2e,#4a1a4e)">
+        <span class="gallery-emoji"><img src="./image/images.png" width="365px" height="300px"/></span>
+        <div class="gallery-item-overlay"><div><div class="gallery-item-label">Luxe Sweet 16</div><div class="gallery-item-sub">Birthday · 80 Guests</div></div></div>
+      </div>
+      <div class="gallery-item tall" data-cat="concert" style="background:linear-gradient(135deg,#1a0510,#3d0c25)">
+        <span class="gallery-emoji"><img src="./image/download (2).jfif" width="365px" height="600px"/></span>
+        <div class="gallery-item-overlay"><div><div class="gallery-item-label">Summer Beats Festival</div><div class="gallery-item-sub">Concert · 2,000 Guests</div></div></div>
+      </div>
+      <div class="gallery-item" data-cat="decoration" style="background:linear-gradient(135deg,#0a1a0a,#1a3a1a)">
+        <span class="gallery-emoji"><img src="./image/images (1).jfif" width="365px" height="400px"/></span>
+        <div class="gallery-item-overlay"><div><div class="gallery-item-label">Floral Fantasy</div><div class="gallery-item-sub">Decoration · Wedding</div></div></div>
+      </div>
+      <div class="gallery-item" data-cat="wedding" style="background:linear-gradient(135deg,#1a1500,#3a2d00)">
+        <span class="gallery-emoji"><img src="./image/images.jfif" width="650px" height="300px"/></span>
+        <div class="gallery-item-overlay"><div><div class="gallery-item-label">Golden Garden Wedding</div><div class="gallery-item-sub">Wedding · 150 Guests</div></div></div>
+      </div>
+      <div class="gallery-item wide" data-cat="corporate" style="background:linear-gradient(135deg,#001a1a,#003a3a)">
+        <span class="gallery-emoji"><img src="./image/download(6).png" width="650px" height="300px"/></span>
+        <div class="gallery-item-overlay"><div><div class="gallery-item-label">Leadership Gala 2025</div><div class="gallery-item-sub">Corporate · 300 Guests</div></div></div>
+      </div>
+      <div class="gallery-item" data-cat="birthday" style="background:linear-gradient(135deg,#1a001a,#3d003d)">
+        <span class="gallery-emoji"><img src="./image/download (4).jfif" width="365px" height="200px"/></span>
+        <div class="gallery-item-overlay"><div><div class="gallery-item-label">The Enchanted Party</div><div class="gallery-item-sub">Birthday · 60 Guests</div></div></div>
+      </div>
+      <div class="gallery-item" data-cat="decoration" style="background:linear-gradient(135deg,#0a0a1a,#1a1a3d)">
+        <span class="gallery-emoji"><img src="./image/download (5).jfif" width="365px" height="400px"/></span>
+        <div class="gallery-item-overlay"><div><div class="gallery-item-label">Starlight Ballroom</div><div class="gallery-item-sub">Decoration · Gala</div></div></div>
+      </div>
+      <div class="gallery-item" data-cat="concert" style="background:linear-gradient(135deg,#1a0505,#3d0c0c)">
+        <span class="gallery-emoji"><img src="./image/download (2).jfif" width="365px"/></span>
+        <div class="gallery-item-overlay"><div><div class="gallery-item-label">Jazz Under the Stars</div><div class="gallery-item-sub">Concert · 800 Guests</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOKING ══════════════════════════════════════════ -->
+<section id="booking">
+  <div class="container">
+    <div class="booking-grid">
+      <div class="booking-info reveal">
+        <div class="section-label">Book an Event</div>
+        <h2 class="section-title">Let's Plan Something <span class="gold">Beautiful</span></h2>
+        <p style="color:var(--white-dim);line-height:1.75;margin-bottom:8px">Fill out the form and our team will contact you within 24 hours to discuss your vision and craft a personalized proposal.</p>
+        <div class="booking-steps">
+          <div class="booking-step">
+            <div class="step-num">1</div>
+            <div><div class="step-title">Submit Your Request</div><div class="step-desc">Fill out the booking form with your event details and requirements.</div></div>
+          </div>
+          <div class="booking-step">
+            <div class="step-num">2</div>
+            <div><div class="step-title">Free Consultation</div><div class="step-desc">We'll schedule a call to understand your vision, budget, and preferences.</div></div>
+          </div>
+          <div class="booking-step">
+            <div class="step-num">3</div>
+            <div><div class="step-title">Receive Your Proposal</div><div class="step-desc">Get a custom event plan and transparent quote within 48 hours.</div></div>
+          </div>
+          <div class="booking-step">
+            <div class="step-num">4</div>
+            <div><div class="step-title">Event Day Perfection</div><div class="step-desc">Sit back and enjoy — our team handles everything flawlessly.</div></div>
+          </div>
+        </div>
+        <div style="margin-top:32px;padding:24px;background:rgba(37,211,102,0.06);border:1px solid rgba(37,211,102,0.2);border-radius:14px">
+          <div style="font-weight:600;margin-bottom:8px;color:#25d366">💬 Prefer to chat directly?</div>
+          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;line-height:1.6">Message us on WhatsApp for instant replies, quick quotes, and a more personal touch.</p>
+          <a href="https://wa.me/923291196022?text=Hi%20EventPro!%20I'd%20like%20to%20enquire%20about%20booking%20an%20event."
+             target="_blank" class="btn" style="background:#25d366;color:#000;font-size:0.87rem">
+            📱 Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:0.1s">
+        <div class="booking-form-wrap">
+          <!-- Form -->
+          <div id="bookingFormContainer">
+            <div class="form-header">
+              <h3>Book Your Event</h3>
+              <p>All fields marked * are required. We'll respond within 24 hours.</p>
+            </div>
+            <form id="bookingForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Full Name *</label>
+                  <input type="text" name="b-name" class="form-input" placeholder="Your full name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address *</label>
+                  <input type="email" name="b-email" class="form-input" placeholder="your@email.com" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number *</label>
+                  <input type="tel" name="b-phone" class="form-input" placeholder="+92 3123456789" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Event Type *</label>
+                  <select name="b-type" class="form-select" required>
+                    <option value="" disabled selected>Select event type</option>
+                    <option>Wedding</option>
+                    <option>Birthday Party</option>
+                    <option>Corporate Event</option>
+                    <option>Concert / Live Show</option>
+                    <option>Graduation / Gala</option>
+                    <option>Event Decoration</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Event Date *</label>
+                  <input type="date" name="b-date" class="form-input" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Expected Guests</label>
+                  <select name="b-guests" class="form-select">
+                    <option value="" disabled selected>Number of guests</option>
+                    <option>Under 50</option>
+                    <option>50 – 100</option>
+                    <option>100 – 200</option>
+                    <option>200 – 500</option>
+                    <option>500+</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label class="form-label">Event Location *</label>
+                  <input type="text" name="b-location" class="form-input" placeholder="City, venue name, or address" required />
+                </div>
+                <div class="form-group full">
+                  <label class="form-label">Message / Special Requests</label>
+                  <textarea name="b-msg" class="form-textarea" placeholder="Tell us about your vision, theme, budget, and any special requirements..."></textarea>
+                </div>
+              </div>
+              <div class="form-actions" style="margin-top:24px">
+                <button type="submit" class="btn btn-gold" style="font-size:1rem">✦ Submit Booking Request</button>
+                <a href="https://wa.me/923291196022?text=Hi!%20I%20want%20to%20book%20an%20event."
+                   target="_blank" class="btn" style="background:#25d366;color:#000;flex:0;padding:14px 20px" title="Book via WhatsApp">💬</a>
+              </div>
+            </form>
+          </div>
+          <!-- Success -->
+          <div id="bookingSuccess" class="form-success">
+            <div class="form-success-icon">🎉</div>
+            <h3>Booking Submitted!</h3>
+            <p style="margin-bottom:8px">Your booking ID is: <strong id="successId" style="color:var(--gold)"></strong></p>
+            <p style="color:var(--muted);font-size:0.87rem;margin-bottom:28px">Our team will contact you within 24 hours. You can also message us directly on WhatsApp.</p>
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+              <a id="waBookingLink" href="#" target="_blank" class="btn" style="background:#25d366;color:#000">💬 Confirm on WhatsApp</a>
+              <button onclick="location.reload()" class="btn btn-ghost">Book Another Event</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ══════════════════════════════════════════ -->
+<section id="pricing">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label">Investment</div>
+      <h2 class="section-title">Transparent <span class="gold">Pricing</span></h2>
+      <p class="section-sub">Flexible packages for every budget. All plans include a dedicated event coordinator and on-site management.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-tier">Essential</div>
+        <div class="pricing-name">Silver Package</div>
+        <div class="pricing-price">
+          <span class="pricing-cur">RS</span>
+          <span class="pricing-num">24,990</span>
+          <span class="pricing-per">/ event</span>
+        </div>
+        <div class="pricing-features">
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Up to 100 guests</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Dedicated coordinator</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Basic decoration</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Venue sourcing</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Day-of management</div>
+          <div class="pricing-feat disabled"><span class="pricing-feat-check no">—</span> Photography</div>
+          <div class="pricing-feat disabled"><span class="pricing-feat-check no">—</span> Catering management</div>
+          <div class="pricing-feat disabled"><span class="pricing-feat-check no">—</span> Entertainment booking</div>
+        </div>
+        <a href="#booking" class="btn btn-outline" style="width:100%;justify-content:center">Get Started</a>
+      </div>
+      <div class="pricing-card featured reveal" style="transition-delay:0.1s">
+        <div class="pricing-badge">Most Popular</div>
+        <div class="pricing-tier">Premium</div>
+        <div class="pricing-name">Gold Package</div>
+        <div class="pricing-price">
+          <span class="pricing-cur">RS</span>
+          <span class="pricing-num">59,990</span>
+          <span class="pricing-per">/ event</span>
+        </div>
+        <div class="pricing-features">
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Up to 300 guests</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Senior coordinator</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Premium decoration</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Venue sourcing & visit</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Full-day management</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Photography (8hr)</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Catering management</div>
+          <div class="pricing-feat disabled"><span class="pricing-feat-check no">—</span> Entertainment booking</div>
+        </div>
+        <a href="#booking" class="btn btn-gold" style="width:100%;justify-content:center">Book This Package</a>
+      </div>
+      <div class="pricing-card reveal" style="transition-delay:0.2s">
+        <div class="pricing-tier">Ultimate</div>
+        <div class="pricing-name">Platinum Package</div>
+        <div class="pricing-price">
+          <span class="pricing-cur">RS</span>
+          <span class="pricing-num">129,990</span>
+          <span class="pricing-per">/ event</span>
+        </div>
+        <div class="pricing-features">
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Unlimited guests</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> VIP event director</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Luxury decoration</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Exclusive venue access</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Multi-day management</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Photo + Video (full)</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Fine dining catering</div>
+          <div class="pricing-feat"><span class="pricing-feat-check">✦</span> Entertainment booking</div>
+        </div>
+        <a href="#booking" class="btn btn-violet" style="width:100%;justify-content:center">Go Platinum</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:0.82rem;margin-top:32px">All prices are starting rates. Custom quotes available for all event types. <a href="#contact" style="color:var(--gold)">Contact us</a> for a personalized proposal.</p>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label">Client Stories</div>
+      <h2 class="section-title">Words from Our <span class="gold">Happy Clients</span></h2>
+      <p class="section-sub">Real experiences from real people. We don't just plan events — we create memories that last a lifetime.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"EventPro turned our wedding into an absolute fairy tale. Every single detail was perfect — from the flowers to the lighting to the timing. Our guests are still talking about it months later. Worth every penny."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SW</div>
+          <div><div class="testi-name">Sarah & Will Thompson</div><div class="testi-event">Gold Package · Wedding · June 2025</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.1s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"We've used EventPro for three consecutive annual conferences. The professionalism, creativity, and flawless execution each time has been extraordinary. They've become an essential partner for our brand."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MK</div>
+          <div><div class="testi-name">Michael Kwan</div><div class="testi-event">Platinum · Corporate · NovaTech Inc.</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.2s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"My daughter's sweet 16 was beyond what we imagined possible. The themed decorations, the entertainment, the coordination — absolutely flawless. Emma is still in disbelief at how magical it was. 10/10!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">LR</div>
+          <div><div class="testi-name">Linda Rodriguez</div><div class="testi-event">Gold Package · Birthday · March 2025</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="text-center reveal">
+      <div class="section-label">FAQs</div>
+      <h2 class="section-title">Common <span class="gold">Questions</span></h2>
+      <p class="section-sub">Everything you need to know before booking. Can't find your answer? <a href="#contact" style="color:var(--gold)">Contact us directly.</a></p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <div class="faq-question">How far in advance should I book? <div class="faq-icon">+</div></div>
+        <div class="faq-answer">We recommend booking at least 3–6 months in advance for weddings and major events, and 4–8 weeks for smaller celebrations. That said, we do accommodate last-minute bookings based on availability.</div>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:0.05s">
+        <div class="faq-question">What's included in the consultation? <div class="faq-icon">+</div></div>
+        <div class="faq-answer">Our free initial consultation covers your event vision, guest count, budget range, venue preferences, and timeline. You'll receive a detailed proposal within 48 hours at no obligation.</div>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:0.1s">
+        <div class="faq-question">Can you work with my existing vendors? <div class="faq-icon">+</div></div>
+        <div class="faq-answer">Absolutely. We're happy to collaborate with your preferred caterers, photographers, florists, or entertainment. We have partnerships with 100+ vendors but always prioritize your preferences.</div>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:0.15s">
+        <div class="faq-question">What is your cancellation policy? <div class="faq-icon">+</div></div>
+        <div class="faq-answer">Cancellations made 60+ days before the event receive a full refund minus the deposit. Cancellations within 30–60 days forfeit 50% of the total. Within 30 days, the full amount is due. We strongly recommend event insurance.</div>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:0.2s">
+        <div class="faq-question">Do you handle destination events? <div class="faq-icon">+</div></div>
+        <div class="faq-answer">Yes! We've managed events across 30+ cities and 12 countries. Our destination event team handles all logistics, local vendor coordination, venue sourcing, and travel arrangements.</div>
+      </div>
+      <div class="faq-item reveal" style="transition-delay:0.25s">
+        <div class="faq-question">How do payments work? <div class="faq-icon">+</div></div>
+        <div class="faq-answer">We require a 30% deposit to confirm your booking, with 50% due 30 days before the event and the remaining 20% due on the day of the event. We accept all major cards, bank transfers, and digital payments.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ══════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Let's Start <span class="gold">Your Journey</span></h2>
+        <p>Have questions? Ready to start planning? Our team is available 7 days a week to help you create the event of your dreams.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon-wrap">📞</div>
+            <div><div class="contact-label">Phone</div><div class="contact-val">+92 329 1196022</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap">📧</div>
+            <div><div class="contact-label">Email</div><div class="contact-val">hello@eventpro.com</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap">📍</div>
+            <div><div class="contact-label">Office</div><div class="contact-val">350 Fifth Ave,Lahore Pakistan</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap">🕐</div>
+            <div><div class="contact-label">Hours</div><div class="contact-val">Mon–Sun · 8:00 AM – 8:00 PM</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap">💬</div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-val">
+                <a href="https://wa.me/923291196022" target="_blank" style="color:var(--gold)">+923291196022</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-btn" title="Instagram">📷</a>
+          <a href="#" class="social-btn" title="Facebook">📘</a>
+          <a href="#" class="social-btn" title="Twitter">🐦</a>
+          <a href="#" class="social-btn" title="LinkedIn">💼</a>
+          <a href="https://wa.me/923291196022" class="social-btn" title="WhatsApp" target="_blank">💬</a>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s">
+        <div class="contact-form-card">
+          <h3 style="font-family:var(--font-display);font-size:1.6rem;font-weight:700;margin-bottom:8px">Send Us a Message</h3>
+          <p style="color:var(--muted);font-size:0.87rem;margin-bottom:28px">We typically respond within 2–4 hours during business hours.</p>
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name *</label>
+                <input type="text" class="form-input" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name *</label>
+                <input type="text" class="form-input" placeholder="Doe" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Subject</label>
+              <input type="text" class="form-input" placeholder="Event inquiry, pricing question..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message *</label>
+              <textarea class="form-textarea" rows="5" placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:14px;font-size:0.95rem">Send Message ✦</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BANNER ════════════════════════════════════════ -->
+<section style="padding:60px 0">
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div class="section-label" style="justify-content:center">Start Today</div>
+      <h2>Ready to Create <span class="gold">Your Perfect Event?</span></h2>
+      <p>Join 850+ clients who trusted EventPro to make their most important moments absolutely unforgettable.</p>
+      <div class="cta-actions">
+        <a href="#booking" class="btn btn-gold" style="font-size:1rem;padding:14px 32px">Book Your Event ✦</a>
+        <a href="https://wa.me/923291196022?text=Hi!%20I%20want%20to%20enquire%20about%20EventPro%20services." target="_blank" class="btn" style="background:#25d366;color:#000;font-size:1rem;padding:14px 32px">💬 Chat on WhatsApp</a>
+        <a href="#contact" class="btn btn-ghost" style="font-size:1rem;padding:14px 32px">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADMIN DASHBOARD ══════════════════════════════════ -->
+<div id="admin-section">
+  <div class="container">
+    <div class="admin-header">
+      <div>
+        <div class="section-label">Admin Panel</div>
+        <h2 class="section-title">Event Management <span class="gold">Dashboard</span></h2>
+      </div>
+      <div style="font-size:0.82rem;color:var(--muted)">Demo credentials: admin@eventpro.com / admin123</div>
+    </div>
+    <div class="admin-stats">
+      <div class="admin-stat">
+        <div class="admin-stat-icon">📋</div>
+        <div class="admin-stat-num" id="adminTotalBookings">0</div>
+        <div class="admin-stat-label">Total Bookings</div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat-icon">⏳</div>
+        <div class="admin-stat-num" id="adminPending">0</div>
+        <div class="admin-stat-label">Pending</div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat-icon">✅</div>
+        <div class="admin-stat-num" id="adminConfirmed">0</div>
+        <div class="admin-stat-label">Confirmed</div>
+      </div>
+      <div class="admin-stat">
+        <div class="admin-stat-icon">👥</div>
+        <div class="admin-stat-num" id="adminUsers">0</div>
+        <div class="admin-stat-label">Registered Users</div>
+      </div>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-view="bookings">📋 Bookings</button>
+      <button class="admin-tab" data-view="users">👥 Users</button>
+    </div>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead id="adminThead"></thead>
+        <tbody id="adminTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:16px">✦ Event<span>Pro</span></div>
+        <p class="footer-desc">The region's most trusted event management company. Turning your vision into extraordinary reality since 2012.</p>
+        <div class="social-links">
+          <a href="#" class="social-btn">📷</a>
+          <a href="#" class="social-btn">📘</a>
+          <a href="#" class="social-btn">🐦</a>
+          <a href="https://wa.me/923291196022" class="social-btn" target="_blank">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <div class="footer-links">
+          <a href="#services">Weddings</a>
+          <a href="#services">Birthday Parties</a>
+          <a href="#services">Corporate Events</a>
+          <a href="#services">Concerts</a>
+          <a href="#services">Decorations</a>
+          <a href="#services">Graduations</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <div class="footer-links">
+          <a href="#about">About Us</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-links">
+          <a href="tel:+923291196022">+92329119022</a>
+          <a href="mailto:hello@eventpro.com">hello@eventpro.com</a>
+          <a href="#">350 Fifth Ave, Lahore Pakistan</a>
+          <a href="https://wa.me/1234567890" target="_blank" style="color:#25d366">💬 WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 EventPro. All rights reserved.</span>
+      <span>Crafted with ✦ for extraordinary moments</span>
+      <div style="display:flex;gap:16px">
+        <a href="#" style="color:var(--muted)">Privacy Policy</a>
+        <a href="#" style="color:var(--muted)">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ FLOATING ELEMENTS ═════════════════════════════════ -->
+<!-- WhatsApp Float -->
+<a class="wa-float" href="https://wa.me/923291196022?text=Hi%20EventPro!%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank" title="Chat on WhatsApp">
+  💬
+  <div class="wa-tooltip">Chat with us on WhatsApp!</div>
+</a>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<!-- ═══ AUTH MODAL ════════════════════════════════════════ -->
+<div class="modal-overlay" id="authOverlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-logo">✦ EventPro</div>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:20px">Access your bookings and manage your events</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login">Log In</button>
+      <button class="modal-tab" data-tab="signup">Sign Up</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="auth-form" novalidate>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="loginEmail" class="form-input" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="loginPass" class="form-input" placeholder="Your password" required />
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:14px">Log In to EventPro</button>
+      <div class="auth-divider">Demo: admin@eventpro.com / admin123</div>
+      <button type="button" onclick="App.openModal('signup')" class="btn btn-ghost" style="width:100%;justify-content:center">Don't have an account? Sign Up</button>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="signupForm" class="auth-form" style="display:none" novalidate>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" id="signupName" class="form-input" placeholder="Your full name" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="signupEmail" class="form-input" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="signupPass" class="form-input" placeholder="Choose a password" required />
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;padding:14px">Create My Account</button>
+      <button type="button" onclick="App.openModal('login')" class="btn btn-ghost" style="width:100%;justify-content:center">Already have an account? Log In</button>
+    </form>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <div class="lightbox-content">
+    <div class="lightbox-emoji" id="lb-emoji">🎉</div>
+    <div class="lightbox-title" id="lb-title"></div>
+    <div class="lightbox-desc" id="lb-desc"></div>
+    <a href="#booking" class="btn btn-gold" onclick="document.getElementById('lightbox').classList.remove('open')">Book Similar Event</a>
+  </div>
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
